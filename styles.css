@@ -1,0 +1,561 @@
+/* Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --starbucks-green: #32462f;
+    --starbucks-dark: #1e3932;
+    --starbucks-light: #d4e9e2;
+    --starbucks-cream: #f7f7f7;
+    --starbucks-gold: #cba258;
+    --white: #f7f0e4;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Lato', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--starbucks-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Floating Coffee Cups Background */
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.coffee-float {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.08;
+    animation: float-up 15s infinite ease-in-out;
+}
+
+.coffee-float:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 2.5rem; }
+.coffee-float:nth-child(2) { left: 25%; animation-delay: 2s; font-size: 3.5rem; }
+.coffee-float:nth-child(3) { left: 45%; animation-delay: 4s; font-size: 2rem; }
+.coffee-float:nth-child(4) { left: 60%; animation-delay: 6s; font-size: 4rem; }
+.coffee-float:nth-child(5) { left: 75%; animation-delay: 8s; font-size: 2.8rem; }
+.coffee-float:nth-child(6) { left: 85%; animation-delay: 10s; font-size: 3.2rem; }
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.08;
+    }
+    90% {
+        opacity: 0.08;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    background: var(--starbucks-green);
+    color: var(--white);
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.starbucks-icon {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Sections */
+.section {
+    background: #5f4633;
+    border-radius: var(--radius);
+    padding: 32px;
+    margin: 24px 0;
+    box-shadow: 0 1px 3px var(--shadow);
+    color: #f7f0e4;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #f7f0e4;
+    margin-bottom: 20px;
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card-grid.small {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.card {
+    background: var(--white);
+    border: 2px solid var(--starbucks-light);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--starbucks-green);
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: var(--starbucks-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+.card.selected {
+    background: var(--starbucks-green);
+    border-color: var(--starbucks-green);
+    color: var(--white);
+}
+
+.card.selected::before {
+    transform: scaleX(1);
+    background: var(--starbucks-gold);
+}
+
+.card-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+
+}
+
+.card p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+
+}
+
+/* Mood Grid */
+.mood-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.mood-btn {
+    background: var(--white);
+    border: 2px solid var(--starbucks-light);
+    border-radius: 50px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.mood-btn:hover {
+    border-color: var(--starbucks-green);
+    transform: scale(1.05);
+}
+
+.mood-btn.selected {
+    background: var(--starbucks-green);
+    border-color: var(--starbucks-green);
+    color: var(--white);
+}
+
+.mood-icon {
+    font-size: 1.25rem;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f7f0e4;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--starbucks-light);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: var(--transition);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--starbucks-green);
+}
+
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--starbucks-green);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(0, 112, 74, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--starbucks-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 112, 74, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--starbucks-green);
+    border: 2px solid var(--starbucks-green);
+}
+
+.btn-secondary:hover {
+    background: var(--starbucks-light);
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--starbucks-light);
+    border-top-color: var(--starbucks-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Alerts */
+.alert {
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.alert-error {
+    background: #fee;
+    border: 1px solid #fcc;
+    color: #c33;
+}
+
+/* Recommendations */
+.recommendations {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin: 24px 0;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.recommendations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.recommendations-header h2 {
+    font-size: 1.5rem;
+    color: var(--starbucks-dark);
+}
+
+.ai-badge {
+    background: var(--starbucks-gold);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.coffee-card {
+    background: var(--starbucks-cream);
+    border-left: 4px solid var(--starbucks-green);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 20px 0;
+}
+/* Floating Action Button */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--starbucks-green);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1000;
+    animation: pulse 2s infinite;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(50, 70, 47, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 30px rgba(50, 70, 47, 0.6);
+    }
+}
+
+@media (max-width: 768px) {
+    .fab {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+.coffee-name {
+    font-size: 1.5rem;
+    color: var(--starbucks-green);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.coffee-description {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.info-box {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.info-box strong {
+    color: var(--starbucks-green);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.customizations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.custom-tag {
+    background: var(--starbucks-light);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .section {
+        padding: 24px 16px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-grid {
+        flex-direction: column;
+    }
+
+    .mood-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .recommendations-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .coffee-name {
+        font-size: 1.25rem;
+    }
+}

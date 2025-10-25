@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbucks AI Coffee Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbucks AI Coffee Discovery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- Floating Coffee Background -->
+    <div class="floating-bg">
+        <div class="coffee-float">☕</div>
+        <div class="coffee-float">☕</div>
+        <div class="coffee-float">☕</div>
+        <div class="coffee-float">☕</div>
+        <div class="coffee-float">☕</div>
+        <div class="coffee-float">☕</div>
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg viewBox="0 0 100 100" class="starbucks-icon">
+                        <circle cx="50" cy="50" r="45" fill="currentColor"/>
+                        <text x="50" y="65" text-anchor="middle" fill="white" font-size="50" font-weight="bold">☕</text>
+                    </svg>
+                </div>
+                <h1>GreenBeans.AI</h1>
+                <p class="tagline">Powered by Starbucks</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Experience Level -->
+        <section class="section">
+            <h2 class="section-title">Your Coffee Journey</h2>
+            <div class="card-grid">
+                <button class="card" data-preference="experience" data-value="newbie">
+                    <span class="card-icon">●</span>
+                    <h3>Coffee Newbie</h3>
+                    <p>Just starting out</p>
+                </button>
+                <button class="card" data-preference="experience" data-value="casual">
+                    <span class="card-icon">●●</span>
+                    <h3>Casual Drinker</h3>
+                    <p>Have my go-to drinks</p>
+                </button>
+                <button class="card" data-preference="experience" data-value="explorer">
+                    <span class="card-icon">●●●</span>
+                    <h3>Flavor Explorer</h3>
+                    <p>Love new combinations</p>
+                </button>
+                <button class="card" data-preference="experience" data-value="adventurous">
+                    <span class="card-icon">●●●●</span>
+                    <h3>Coffee Adventurer</h3>
+                    <p>Bring unique flavors</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Mood -->
+        <section class="section">
+            <h2 class="section-title">What's Your Vibe?</h2>
+            <div class="mood-grid">
+                <button class="mood-btn" data-preference="mood" data-value="cozy">
+                    <span>Cozy & Warm</span>
+                </button>
+                <button class="mood-btn" data-preference="mood" data-value="energetic">
+                    <span>Need Energy</span>
+                </button>
+                <button class="mood-btn" data-preference="mood" data-value="treat">
+                    <span>Treat Myself</span>
+                </button>
+                <button class="mood-btn" data-preference="mood" data-value="refresh">
+                    <span>Fresh & Light</span>
+                </button>
+                <button class="mood-btn" data-preference="mood" data-value="surprise">
+                    <span>Surprise Me</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dietary Restrictions -->
+        <section class="section">
+            <h2 class="section-title">Dietary Preferences</h2>
+            <div class="card-grid small">
+                <button class="card" data-preference="avoid" data-value="dairy">
+                    <span class="card-icon">DF</span>
+                    <h3>Dairy-Free</h3>
+                </button>
+                <button class="card" data-preference="avoid" data-value="caffeine">
+                    <span class="card-icon">LC</span>
+                    <h3>Low Caffeine</h3>
+                </button>
+                <button class="card" data-preference="avoid" data-value="sugar">
+                    <span class="card-icon">LS</span>
+                    <h3>Low Sugar</h3>
+                </button>
+                <button class="card" data-preference="avoid" data-value="none">
+                    <span class="card-icon">✓</span>
+                    <h3>No Restrictions</h3>
+                </button>
+            </div>
+        </section>
+
+        <!-- Text Inputs -->
+        <section class="section">
+            <h2 class="section-title">Tell Us More (Optional)</h2>
+            <div class="input-group">
+                <label for="tastePref">What flavors do you enjoy?</label>
+                <textarea
+                    id="tastePref"
+                    placeholder="E.g., I love caramel and vanilla, prefer iced drinks, not a fan of bitter coffee..."
+                    rows="3"
+                ></textarea>
+            </div>
+            <div class="input-group">
+                <label for="curiosity">What are you curious about?</label>
+                <textarea
+                    id="curiosity"
+                    placeholder="E.g., I've always wanted to try matcha, curious about cold foam, want something seasonal..."
+                    rows="3"
+                ></textarea>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="section actions">
+            <button id="demoBtn" class="btn btn-secondary">
+                Try Demo Mode
+            </button>
+            <button id="recommendBtn" class="btn btn-primary">
+                Get AI Recommendations
+            </button>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Crafting your perfect recommendations...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="alert alert-error hidden"></div>
+
+        <!-- Recommendations -->
+        <div id="recommendations" class="recommendations hidden">
+            <div class="recommendations-header">
+                <h2>Your Perfect Matches</h2>
+                <span class="ai-badge">AI Powered</span>
+            </div>
+            <div id="recommendationsList"></div>
+            <button id="tryAgainBtn" class="btn btn-secondary">
+                Get New Recommendations
+            </button>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ for coffee lovers</p>
+    </footer>
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">
+        ↑
+    </button>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
